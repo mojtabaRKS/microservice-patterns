@@ -1,0 +1,7 @@
+.codex/
+.git/
+.gitignore
+site/
+sources/
+*.pyc
+__pycache__/

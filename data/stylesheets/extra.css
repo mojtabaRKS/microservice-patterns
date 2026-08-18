@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap");
+
+:root {
+  --md-text-font: "Vazirmatn", "Roboto", "Noto Sans Arabic", Tahoma, sans-serif;
+  --ddia-text-color: #333;
+  --ddia-heading-color: #222;
+  --ddia-muted-color: #777;
+  --ddia-link-color: #2f6f91;
+  --ddia-link-hover-color: #1f526e;
+}
+
+html,
+body {
+  direction: rtl;
+  background: #fff;
+  color: var(--ddia-text-color);
+  font-family: var(--md-text-font);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Keep the reading column narrow and centered on large screens. */
+.md-content__inner {
+  box-sizing: border-box;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.md-typeset {
+  color: var(--ddia-text-color);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 2.05;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.md-typeset p,
+.md-typeset li {
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 2.05;
+  text-align: right;
+}
+
+.md-typeset p {
+  margin: 0 0 20px;
+  text-indent: 0;
+}
+
+.md-typeset ul,
+.md-typeset ol {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.md-typeset li + li {
+  margin-top: 6px;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--ddia-heading-color);
+  font-family: var(--md-text-font);
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.md-typeset h1 {
+  margin: 0 0 20px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.md-typeset h2 {
+  margin: 42px 0 16px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.md-typeset h3 {
+  margin: 36px 0 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.md-typeset h4 {
+  margin: 35px 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.md-typeset a {
+  color: var(--ddia-link-color);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus-visible {
+  color: var(--ddia-link-hover-color);
+}
+
+.md-typeset img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 30px auto;
+}
+
+.md-typeset img.book-cover {
+  width: 100%;
+  max-width: 320px;
+}
+
+.md-typeset figcaption,
+.md-typeset .md-author,
+.md-typeset .md-post__meta,
+.md-typeset .md-source-file {
+  color: var(--ddia-muted-color);
+}
+
+.md-typeset code,
+.md-typeset pre,
+.md-typeset kbd,
+.md-typeset samp {
+  direction: ltr;
+  text-align: left;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-content__inner {
+    padding: 24px 16px;
+  }
+
+  .md-typeset {
+    font-size: 0.85rem;
+  }
+
+  .md-typeset h1 {
+    font-size: 1.45rem;
+  }
+
+  .md-typeset h2 {
+    font-size: 1.2rem;
+  }
+
+  .md-typeset h3 {
+    font-size: 1.05rem;
+  }
+}

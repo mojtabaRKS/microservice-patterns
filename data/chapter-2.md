@@ -62,6 +62,8 @@
 - **Process view:** componentهای runtime. هر element یک process است و رابطه‌ی میان processها ارتباط بین‌پردازشی را نشان می‌دهد.
 - **Deployment view:** نحوه‌ی نگاشت processها روی ماشین‌ها. elementها شامل ماشین‌های فیزیکی یا مجازی و processها هستند، رابطه‌ی میان ماشین‌ها networking را نشان می‌دهد و این view رابطه‌ی process و ماشین را هم توصیف می‌کند.
 
+![شکل ۲.۱](images/chapter-2/figure-2-1.png)
+
 **شکل ۲.۱ — مدل 4+1 view:** Logical view چیزی را نشان می‌دهد که توسعه‌دهنده می‌سازد؛ Implementation view خروجی build system را؛ Process view componentهای در حال اجرا را؛ و Deployment view، processهای روی ماشین‌ها و ارتباط شبکه‌ای را. scenarioها با نمایش همکاری عناصر برای رسیدگی به درخواست، این viewها را زنده می‌کنند.
 
 علاوه بر چهار view، scenarioها همان `+1` مدل هستند که viewها را به حرکت درمی‌آورند. هر scenario نشان می‌دهد componentهای معماری در یک view مشخص چطور برای رسیدگی به درخواست همکاری می‌کنند. مثلاً scenario در Logical view همکاری classها و در Process view همکاری processها را نشان می‌دهد.
@@ -114,6 +116,8 @@
 
 <!-- source-pdf-page: 69 -->
 
+![شکل ۲.۲](images/chapter-2/figure-2-2.png)
+
 **شکل ۲.۲ — نمونه‌ای از معماری شش‌ضلعی:** منطق کسب‌وکار و یک یا چند adapter با سیستم‌های خارجی ارتباط دارند. inbound adapterهایی مثل controller مرورگر و message consumer از راه inbound port، `Foo service` را فرا می‌خوانند. outbound adapterهایی مثل DAO و message producer، outbound port مربوط به repository یا messaging را پیاده می‌کنند و به دیتابیس یا message broker وصل می‌شوند.
 
 همانند portها، adapterها هم دو نوع‌اند. inbound adapter با فراخوانی inbound port به درخواست دنیای بیرون رسیدگی می‌کند؛ مثلاً Spring MVC Controller که مجموعه‌ای REST endpoint یا صفحه‌ی وب را پیاده می‌کند، یا client مربوط به message broker که subscribe می‌کند. چند inbound adapter می‌توانند یک inbound port مشترک را فرا بخوانند.
@@ -146,6 +150,8 @@ outbound adapter یک outbound port را پیاده می‌کند و در پاس
 
 <!-- source-pdf-page: 71 -->
 
+![شکل ۲.۳](images/chapter-2/figure-2-3.png)
+
 **شکل ۲.۳ — یک معماری میکروسرویس احتمالی برای FTGO:** API Gateway درخواست‌های اپ‌های موبایل پیک و مشتری را به سرویس‌ها هدایت می‌کند و Restaurant Web UI در اختیار رستوران است. سرویس‌های Order، Restaurant، Kitchen، Delivery، Accounting و Notification که متناظر با business capabilityها یا subdomainهای DDD هستند از راه API همکاری می‌کنند. adapterهای Stripe، Twilio و Amazon SES ارتباط با سیستم‌های خارجی را می‌سازند. سرویس‌ها API دارند و دیتای هر سرویس خصوصی است.
 
 یکی از محدودیت‌های کلیدی معماری میکروسرویس این است که سرویس‌ها باید loosely coupled باشند؛ بنابراین نحوه‌ی همکاری‌شان محدودیت‌هایی دارد. برای توضیح این محدودیت‌ها، اول سرویس را تعریف می‌کنم، بعد معنای loosely coupled بودن و دلیل اهمیتش را می‌گویم.
@@ -159,6 +165,8 @@ API سرویس پیاده‌سازی داخلی آن را encapsulate می‌ک�
 هر سرویس معماری و احتمالاً technology stack خودش را دارد، اما یک سرویس معمولی معماری شش‌ضلعی دارد. API آن را adapterهایی پیاده می‌کنند که با منطق کسب‌وکار تعامل دارند. operations adapter منطق کسب‌وکار را فرا می‌خواند و events adapter، eventهای تولیدشده توسط آن را منتشر می‌کند.
 
 <!-- source-pdf-page: 72 -->
+
+![شکل ۲.۴](images/chapter-2/figure-2-4.png)
 
 **شکل ۲.۴ — API سرویس پیاده‌سازی را encapsulate می‌کند:** client، commandهایی مثل `createOrder()` و queryهایی مثل `findOrderbyId()` را فرا می‌خواند. با تغییر دیتا، Order event publisher رخدادهایی مثل `OrderCreated` و `OrderCancelled` منتشر می‌کند که client می‌تواند subscribe کند.
 
@@ -196,6 +204,8 @@ API سرویس پیاده‌سازی داخلی آن را encapsulate می‌ک�
 
 چطور باید معماری میکروسرویس را تعریف کنیم؟ مثل هر تلاش توسعه‌ای، نقطه‌ی شروع نیازمندی‌های مکتوب، ترجیحاً domain expertها و شاید یک اپلیکیشن موجود است. تعریف معماری هم مثل بخش بزرگی از توسعه‌ی نرم‌افزار بیشتر هنر است تا علم. این بخش فرایند ساده‌ی سه‌مرحله‌ای شکل ۲.۵ را توضیح می‌دهد، اما یادتان باشد نمی‌شود مکانیکی دنبالش کرد؛ احتمالاً iterative است و خلاقیت زیادی می‌خواهد.
 
+![شکل ۲.۵](images/chapter-2/figure-2-5.png)
+
 **شکل ۲.۵ — فرایند سه‌مرحله‌ای تعریف معماری:**
 
 1. از functional requirementهایی مثل user storyها، system operationهایی مثل `createOrder()` و `acceptOrder()` را پیدا کنید.
@@ -223,6 +233,8 @@ system operation انتزاعی از درخواستی است که اپلیکیش
 <!-- source-pdf-page: 76 -->
 
 مرحله‌ی دوم system operationها را شناسایی و رفتار هرکدام را بر اساس domain model توصیف می‌کند.
+
+![شکل ۲.۶](images/chapter-2/figure-2-6.png)
 
 **شکل ۲.۶ — استخراج system operation از نیازمندی‌ها:** در مرحله‌ی اول، از functional requirementها domain model سطح‌بالایی شامل Order، Restaurant و Delivery ساخته می‌شود. در مرحله‌ی دوم، user storyها به operationهایی مثل `createOrder()` و `acceptOrder()` نگاشت می‌شوند و این operationها بر اساس domain model تعریف می‌شوند.
 
@@ -264,6 +276,8 @@ Then the state of the order is changed to ACCEPTED
 ```
 
 این scenario از وجود classهای `Courier` و `Delivery` خبر می‌دهد. بعد از چند iteration تحلیل، domain model شامل این classها و موارد دیگری مثل `MenuItem` و `Address` خواهد بود.
+
+![شکل ۲.۷](images/chapter-2/figure-2-7.png)
 
 **شکل ۲.۷ — classهای کلیدی domain model در FTGO:** `Consumer` با `PaymentInfo` سفارش `Order` را ثبت می‌کند. Order شامل `OrderLineItem` و `DeliveryInfo` است و به `Restaurant` مربوط می‌شود. Restaurant آیتم‌های `MenuItem` و آدرس `Address` دارد؛ `Courier` با موقعیت `Location` هم به تحویل سفارش اختصاص می‌یابد.
 
@@ -411,6 +425,8 @@ capabilityهای سطح‌بالا Supplier management، Consumer management، O
 
 <!-- source-pdf-page: 83 -->
 
+![شکل ۲.۸](images/chapter-2/figure-2-8.png)
+
 **شکل ۲.۸ — نگاشت business capabilityهای FTGO به سرویس‌ها:** Courier management به Courier Service، Restaurant information management به Restaurant Service، Consumer management به Consumer Service، Order management به Order Service، Restaurant order management به Kitchen Service، دو capability مربوط به courier availability و delivery به Delivery Service و همه‌ی انواع Accounting به Accounting Service نگاشت می‌شوند.
 
 ممکن است بعداً جدا کردن پرداخت به رستوران و پیک از صورتحساب مشتری منطقی شود.
@@ -438,6 +454,8 @@ DDD برای هر subdomain یک domain model جدا تعریف می‌کند. s
 <!-- source-pdf-page: 85 -->
 
 DDD محدوده‌ی هر domain model را bounded context می‌نامد. bounded context artifactهای کدی پیاده‌کننده‌ی مدل را دربر می‌گیرد. در معماری میکروسرویس هر bounded context یک سرویس یا احتمالاً مجموعه‌ای از سرویس‌هاست. با اعمال DDD و تعریف سرویس برای هر subdomain می‌توانیم معماری میکروسرویس بسازیم.
+
+![شکل ۲.۹](images/chapter-2/figure-2-9.png)
 
 **شکل ۲.۹ — از subdomain به سرویس:** subdomainهای Order taking، Delivery، Kitchen و Accounting در domain مربوط به FTGO، به‌ترتیب به Order Service، Delivery Service، Kitchen Service و Accounting Service نگاشت می‌شوند و هر سرویس domain model خودش را دارد.
 
@@ -517,6 +535,8 @@ network latency دغدغه‌ای همیشگی در distributed system است. �
 
 <!-- source-pdf-page: 89 -->
 
+![شکل ۲.۱۰](images/chapter-2/figure-2-10.png)
+
 **شکل ۲.۱۰ — Order god class با مسئولیت‌های فراوان متورم شده است:** fieldهایی مثل مبلغ، زمان تحویل، status، زمان دریافت و transaction ID و methodهایی برای ساخت و لغو سفارش، پذیرش یا رد رستوران، آماده شدن، تخصیص پیک، دریافت و تحویل دارد. همچنین به Address، Courier، Consumer، Restaurant، PaymentInfo و OrderLineItem وصل است.
 
 این class به‌خاطر نمایش transitionهای state در بخش‌های نامرتبط اپلیکیشن، state model پیچیده‌ای دارد و در شکل فعلی تقسیم کد به سرویس‌ها را بسیار دشوار می‌کند.
@@ -529,13 +549,19 @@ network latency دغدغه‌ای همیشگی در distributed system است. �
 
 <!-- source-pdf-page: 90 -->
 
+![شکل ۲.۱۱](images/chapter-2/figure-2-11.png)
+
 **شکل ۲.۱۱ — domain model سرویس Delivery:** شیء `Delivery` شامل status، `scheduledPickupTime` و `scheduledDeliveryTime` است، به location دریافت و تحویل از نوع `Address` وصل می‌شود و `Courier` به آن اختصاص می‌یابد. این سرویس به ویژگی‌های دیگر سفارش علاقه‌ای ندارد.
 
 Kitchen Service هم نمای بسیار ساده‌تری دارد و نسخه‌ی Order خودش را `Ticket` می‌نامد. `Ticket` فقط status، `requestedDeliveryTime`، `prepareByTime` و فهرستی از اقلامی دارد که می‌گویند رستوران چه چیزی آماده کند؛ مشتری، پرداخت و تحویل برایش اهمیتی ندارند.
 
+![شکل ۲.۱۲](images/chapter-2/figure-2-12.png)
+
 **شکل ۲.۱۲ — domain model سرویس Kitchen:** `Ticket` شامل status، `requestedDeliveryTime` و `preparedByTime` است و `TicketLineItem`ها quantity و item را نگه می‌دارند.
 
 Order Service پیچیده‌ترین نمای سفارش را دارد، اما با وجود field و methodهای متعدد هنوز خیلی ساده‌تر از نسخه‌ی اصلی است.
+
+![شکل ۲.۱۳](images/chapter-2/figure-2-13.png)
 
 **شکل ۲.۱۳ — domain model سرویس Order:** `Order` شامل status، `orderTotal`، `deliveryTime` و `OrderLineItem`هاست و با `Address`، `PaymentInfo`، `Consumer` و `Restaurant` ارتباط دارد.
 

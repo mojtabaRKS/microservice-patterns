@@ -1,5 +1,7 @@
 # الگوهای میکروسرویس
 
+![جلد کتاب Microservices Patterns](images/microservices-patterns-cover.png){ .book-cover }
+
 ترجمه‌ی فارسی کتاب *Microservices Patterns* نوشته‌ی Chris Richardson.
 
 ## درباره‌ی کتاب

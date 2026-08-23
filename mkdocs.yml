@@ -1,4 +1,5 @@
 site_name: الگوهای میکروسرویس
+site_url: https://mojtabarks.github.io/microservice-patterns/
 site_description: ترجمه فارسی کتاب Microservices Patterns نوشته Chris Richardson
 docs_dir: data
 site_dir: site

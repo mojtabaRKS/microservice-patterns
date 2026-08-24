@@ -1,3 +1,9 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 <div class="home-hero">
   <div class="home-hero__content">
     <span class="home-kicker">ترجمهٔ فارسی کتاب</span>
